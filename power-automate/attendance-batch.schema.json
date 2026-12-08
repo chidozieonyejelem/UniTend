@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "batchId": { "type": "string" },
+    "year": { "type": "string" },
+    "moduleCode": { "type": "string" },
+    "moduleName": { "type": "string" },
+    "sessionType": { "type": "string" },
+    "sessionStart": { "type": "string" },
+    "sessionEnd": { "type": "string" },
+    "endedBy": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "totalTaps": { "type": "integer" },
+    "validTaps": { "type": "integer" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tapNumber": { "type": "integer" },
+          "studentNumber": { "type": "string" },
+          "studentName": { "type": "string" },
+          "tapTime": { "type": "string" },
+          "status": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "required": ["tapNumber", "studentNumber", "tapTime", "status"]
+      }
+    }
+  },
+  "required": ["batchId", "moduleCode", "sessionStart", "sessionEnd", "records"]
+}
